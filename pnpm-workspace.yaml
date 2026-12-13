@@ -16,6 +16,8 @@ overrides:
   glob: '14.0.7'
   # GHSA-ghv9-86vm-4v8m / GHSA-m6qr-m48x-3xhh / GHSA-w3gc-668g-rf8f (cross-spawn <7.1.1): dev-only via eslint.
   cross-spawn: '7.1.2'
+  # GHSA-4x64-245j-54h4 / GHSA-2xp8-p559-r942 / GHSA-9j36-46c5-8qff (css-what <8.1.0): dev-only via css-select.
+  css-what: '8.1.0'
 
 allowBuilds:
   isolated-vm: true
