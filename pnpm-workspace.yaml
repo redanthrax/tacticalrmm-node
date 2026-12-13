@@ -7,11 +7,15 @@ overrides:
   lodash: '>=4.18.0'
   uuid: '11.1.1'
   n8n-workflow: '2.22.3'
-  # GHSA-g3hv-75wg-m249 (minimatch >=7.0.0 <11.0.1): no patched 10.x release exists.
-  # eslint, @eslint/config-array, and @typescript-eslint still request ^10, but they
-  # only use `new Minimatch()` and `.match()`, which 11 keeps. Exact pin so
-  # minimumReleaseAgeStrict cannot float onto a release younger than 24h.
-  minimatch: '11.0.6'
+  # GHSA-g3hv-75wg-m249 / GHSA-cf2h-pxjq-68xw / GHSA-c859-jr93-m5j4 / GHSA-hqmv-qgp3-jx75 /
+  # GHSA-3924-r96c-gp9w (minimatch <11.0.10): dev-only via eslint and typescript-eslint.
+  # Exact pins >= 7 days old so both pnpm minimumReleaseAgeStrict (24h) and Dependabot
+  # cooldown (7d) accept them.
+  minimatch: '11.0.10'
+  # GHSA-c6wh-w8c3-cv3g / GHSA-qxr8-q827-836c (glob <14.0.6): dev-only via rimraf.
+  glob: '14.0.7'
+  # GHSA-ghv9-86vm-4v8m / GHSA-m6qr-m48x-3xhh / GHSA-w3gc-668g-rf8f (cross-spawn <7.1.1): dev-only via eslint.
+  cross-spawn: '7.1.2'
 
 allowBuilds:
   isolated-vm: true
